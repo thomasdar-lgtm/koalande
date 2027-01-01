@@ -1,0 +1,19 @@
+name: Essai
+on: { push: { branches: [essai] } }
+permissions: { contents: write }
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 35, target: google_apis, arch: x86_64, profile: pixel_6, disable-animations: true, script: python3 essai.py }
+      - if: always()
+        run: |
+          mkdir -p rapport; cd rapport; echo "${{ job.status }}" > status.txt
+          git init -q -b essai-logs; git config user.name build-bot; git config user.email build-bot@users.noreply.github.com
+          git add -A; git commit -q -m essai; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" essai-logs
