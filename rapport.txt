@@ -1,0 +1,17 @@
+Performing Streamed Install
+Success
+
+ok  ancienne version 
+Performing Streamed Install
+Success
+
+ok  partie gardée par-dessus l'ancienne 
+ok  hors ligne : le jeu s'ouvre et le dit 
+['page 1.8.0 ouvertures 1 image 40', 'coque 1.8.0', 'etat {"e":"horsligne","t":0,"f":0}', 'reseau ferme', 'etat {"e":"dispo","t":46623,"f":0,"v":"1.8.1","n":"L\'été & <ça>"}', 'etat {"e":"charge","t":46623,"f":46623}', 'etat {"e":"charge","t":46623,"f":46623}', 'etat {"e":"pret","t":0,"f":0}', 'page 1.8.1 ouvertures 2 image 77', 'coque 1.8.1', 'reseau ferme', 'etat {"e":"ajour","t":0,"f":0}']
+ok  mise à jour installée et relancée 
+ok  note intacte 
+ok  à jour ensuite 
+ok  la page reste coupée d'internet 
+ok  gardée après fermeture, sans réseau 
+ok  aucun plantage 
+9 ok, 0 erreurs
